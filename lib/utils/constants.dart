@@ -37,4 +37,22 @@ class AppConstants {
     'İngilizce Öğretmenliği',
     'Diğer',
   ];
+
+  static const List<String> itemCategories = [
+    'Tümü',
+    'Ders Kitabı & Not',
+    'Elektronik',
+    'Ev & Yurt Eşyası',
+    'Giyim & Aksesuar',
+    'Kırtasiye & Çizim',
+    'Hobi & Spor',
+    'Diğer',
+  ];
+
+  static const List<String> itemConditions = [
+    'Sıfır / Etiketli',
+    'Az Kullanılmış (Çok İyi)',
+    'İyi Durumda',
+    'Yıpranmış (İş Görür)',
+  ];
 }

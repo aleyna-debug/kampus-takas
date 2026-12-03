@@ -8,11 +8,11 @@ class ItemModel {
   final String title;
   final String description;
   final String category;
-  final String listingType; // 'Takas', 'Satılık', 'Ücretsiz'
-  final double price;
-  final String wantedItem;
-  final String imageBase64;
-  final bool isAvailable;
+  final String condition;
+  final String listingType; // 'Takas', 'İkinci El', 'Ücretsiz / Hediye'
+  final double? price;
+  final String? wantedInReturn;
+  final String? imageUrl;
   final DateTime createdAt;
 
   ItemModel({
@@ -23,28 +23,27 @@ class ItemModel {
     required this.title,
     required this.description,
     required this.category,
+    required this.condition,
     required this.listingType,
-    this.price = 0.0,
-    this.wantedItem = '',
-    this.imageBase64 = '',
-    this.isAvailable = true,
+    this.price,
+    this.wantedInReturn,
+    this.imageUrl,
     required this.createdAt,
   });
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
       'ownerId': ownerId,
       'ownerName': ownerName,
       'university': university,
       'title': title,
       'description': description,
       'category': category,
+      'condition': condition,
       'listingType': listingType,
       'price': price,
-      'wantedItem': wantedItem,
-      'imageBase64': imageBase64,
-      'isAvailable': isAvailable,
+      'wantedInReturn': wantedInReturn,
+      'imageUrl': imageUrl,
       'createdAt': Timestamp.fromDate(createdAt),
     };
   }
@@ -53,16 +52,16 @@ class ItemModel {
     return ItemModel(
       id: documentId,
       ownerId: map['ownerId'] ?? '',
-      ownerName: map['ownerName'] ?? '',
-      university: map['university'] ?? '',
+      ownerName: map['ownerName'] ?? 'Öğrenci',
+      university: map['university'] ?? 'Belirtilmedi',
       title: map['title'] ?? '',
       description: map['description'] ?? '',
       category: map['category'] ?? 'Diğer',
+      condition: map['condition'] ?? 'İyi Durumda',
       listingType: map['listingType'] ?? 'Takas',
-      price: (map['price'] ?? 0.0).toDouble(),
-      wantedItem: map['wantedItem'] ?? '',
-      imageBase64: map['imageBase64'] ?? '',
-      isAvailable: map['isAvailable'] ?? true,
+      price: (map['price'] as num?)?.toDouble(),
+      wantedInReturn: map['wantedInReturn'],
+      imageUrl: map['imageUrl'],
       createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
   }
