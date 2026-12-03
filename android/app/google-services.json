@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1060934848069",
+    "project_id": "kampus-takas-f1d86",
+    "storage_bucket": "kampus-takas-f1d86.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1060934848069:android:ea7e6a52f6314b4ea6dd2c",
+        "android_client_info": {
+          "package_name": "com.example.kampus_takas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBido6iCVGZJlwSUAWyau8FLJOvGvEVvJ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
